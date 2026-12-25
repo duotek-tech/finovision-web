@@ -87,6 +87,14 @@ h1, h2, h3, h4, h5, h6,
     height: 60px;
     padding: 0 10px 0 18px;
   }
+  /* A blurred bar becomes the container for the full-screen menu and squeezes it,
+     so the bar is solid white here instead. */
+  .finoza .site-header .nav,
+  .finoza .site-header.scrolled .nav {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 .finoza .brand-mark { color: var(--finoza-green); }
 .finoza .nav-links a:not(.button-finoza) {
@@ -1700,7 +1708,7 @@ h1, h2, h3, h4, h5, h6,
 .finoza .arrow-circle-btn { margin: 0; border-radius: 4px; }
 
 @media (max-width: 1024px) {
-  .finoza .hero-layout { grid-template-columns: 1fr; gap: 64px; padding-bottom: 70px; }
+  .finoza .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 64px; padding-bottom: 70px; }
   .finoza .advisory-compass { width: min(84vw, 480px); }
   .finoza .services-head { grid-template-columns: 1fr; gap: 20px; }
   .finoza .services-head .finoza-tag { grid-column: auto; margin-bottom: -5px; }
@@ -1739,6 +1747,7 @@ h1, h2, h3, h4, h5, h6,
   .finoza .margin-pill { padding: 6px 4px; font-size: 0.7rem; }
   .finoza .calc-results-card { padding: 14px 12px; }
   .finoza .result-amount { font-size: 1.35rem; }
+  .finoza .tax-header-row { flex-direction: column; align-items: flex-start; gap: 6px; }
   .finoza .result-status-badge { font-size: 0.56rem; padding: 2px 7px; }
   .finoza .results-sub-grid { grid-template-columns: 1fr; gap: 10px; }
   .finoza .sub-result-block:first-child { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-right: 0; padding-bottom: 10px; }
@@ -1776,6 +1785,9 @@ h1, h2, h3, h4, h5, h6,
   height: 2px;
   background: var(--finoza-green);
   border-radius: 99px;
+}
+@media (max-width: 900px) {
+  .finoza .nav-links a.active::after { bottom: -1px; }
 }
 
 .finoza .subpage-hero {
